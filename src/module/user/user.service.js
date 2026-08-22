@@ -17,7 +17,7 @@ export const upService = async (data) =>{
             return new ApiError(400, "failed to update")
         }
 
-      return row
+      return {row,statusCode:200,message:"User updated successfully"}
 
     }catch(error){
         console.log(error)
@@ -48,7 +48,7 @@ export const upPasswordService = async (data) =>{
             return new ApiError(400,"faild to update")
         }
 
-        return row
+        return {row,statusCode:200,message:"Password updated successfully"}
         
     }catch(error){
         console.log(error)

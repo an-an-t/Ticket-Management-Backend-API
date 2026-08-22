@@ -5,7 +5,9 @@ import { createNewTicket,
     updateTikt,
     deleteTikt,
     assignAgent,
-    allTickets
+    allTickets,
+    newTicketByUsers,
+    updateTicketInfo
  } from "./controller.js";
 
  import { localLim } from "../../middleWare/rateLimit.js";
@@ -20,6 +22,13 @@ router.get('/:id',localLim,authVerefey,fetchSingleTicket);
 router.put('/update/:id',localLim,authVerefey,updateTikt); 
 router.delete('/:id',localLim,authVerefey, authRole('Admin'), deleteTikt);
 router.get('/all',localLim,authVerefey, authRole('Admin'), allTickets);
+
+
+//v1
+
+router.post("/booking-ticket",localLim,authVerefey,newTicketByUsers)
+router.put("/update-ticket/:id",localLim,authVerefey,updateTicketInfo)
+
 
 // New Route: Only Admins can assign an agent to a ticket
 router.patch('/:id/assign',localLim,authVerefey, authRole('Admin'), assignAgent);

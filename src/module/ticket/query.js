@@ -65,3 +65,36 @@ export const assignTicketToAgent = async (assignmentData) => {
     const [info] = await pool.query(updateTicketAssignment, assignmentData);
     return info;
 };
+
+
+
+
+// v1 with distintion and depature time
+
+const newTicket = "INSERT INTO ticketsv1 (title, description, from_location, to_location, departure_date, priority, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)"
+
+export const createNewTicket = async (ticketData) => {
+    // ticketData should be an array: [title, description, priority, from_location, to_location, departure_date, createdBy]
+    const [info] = await pool.query(newTicket, ticketData);
+    return info;
+};
+
+
+const modifyNewTicket = `
+    UPDATE ticketsv1 
+    SET 
+        title = COALESCE(?, title),
+        description = COALESCE(?, description),
+        from_location = COALESCE(?, from_location),
+        to_location = COALESCE(?, to_location),
+        departure_date = COALESCE(?, departure_date),
+        priority = COALESCE(?, priority),
+        status = COALESCE(?, status)
+    WHERE id = ?
+`
+
+export const updateNewTicket = async (updateData) => {
+    // updateData should be an array: [title, description, from_location, to_location, departure_date, priority, status, id]
+    const [info] = await pool.query(updateNewTicket, updateData);
+    return info;
+};

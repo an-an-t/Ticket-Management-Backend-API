@@ -15,7 +15,7 @@ export const userNew = async (req, res) => {
             throw new ApiError(400,"User not registered")
         }
 
-        return success(res, 200, "User registered successfully")
+        return success(res,result.statusCode, result.message)
 
     } catch (error) {
         console.log(error)
@@ -38,7 +38,7 @@ export const loginUser = async (req, res) => {
             sameSite: "lax",
             maxAge: 15 * 60 * 1000
         })
-        return success(res, 200, "User logged in successfully")
+        return success(res, result.statusCode, result.message)
 
     } catch (error) {
         console.log(error)

@@ -14,10 +14,10 @@ export const updateUser =async (req,res)=>{
         const result = await upService(data)
 
         if(result.affectedRows === 0){
-        return new ApiError(400,"user not updated")
+        return new ApiError(result.statusCode,result.message)
    }
 
-   return success(res, 200, "user updated successfully", data);
+   return success(res, result.statusCode, result.message, data);
 
     } catch (error) {
         throw new ApiError(500,error.message);
@@ -33,9 +33,9 @@ export const upPassword = async (req,res)=>{
         
         const result = await upPasswordService(data)
         if(result.affectedRows === 0){
-        return new ApiError(400,"user not updated")
+        return new ApiError(result.statusCode,result.message)
    }
-   return success(res, 200, "user updated successfully");
+   return success(res, result.statusCode, result.message);
 
     } catch (error) {
         throw new ApiError(500,error.message);
@@ -47,9 +47,9 @@ export const removeUser =async (req,res) =>{
          const rows = await deleteUser(req.user.id)
 
          if(rows.affectedRows === 0){
-            return new ApiError(400,"user not deleted")
+            return new ApiError(rows.statusCode,rows.message)
          }
-         return success(res, 200, "user deleted successfully");
+         return success(res, rows.statusCode, rows.message);
     }catch(error){
         console.log(error)
         throw new ApiError(500,error.message);
@@ -64,9 +64,9 @@ export const allUserInfo =async (req,res) =>{
         const [rows] = await getAllUser(limit,offset)
 
         if(!rows){
-            return new ApiError(400,"user not found")
+            return new ApiError(rows.statusCode,rows.message)
         }
-        return success(res, 200, "user info", data);
+        return success(res, rows.statusCode, rows.message);
     } catch (error) {
         throw new ApiError(500,error.message);
     }
@@ -79,9 +79,9 @@ export const delUser = async(req,res)=>{
         const [rows] = await deleteUser([id])
 
         if(rows.affectedRows === 0){
-            return new ApiError(400,"user not deleted")
+            return new ApiError(rows.statusCode,rows.message)
         }
-        return success(res, 200, "user deleted successfully");
+        return success(res, rows.statusCode, rows.message);
     } catch (error) {
         console.log(error)
         throw new ApiError(500,error.message);

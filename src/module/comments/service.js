@@ -22,9 +22,9 @@ import { createComment,
         }
         const result = await createComment(data.ticketId,data.userId,data.content,data.role);
         if(!result){return new ApiError(400,"Failed to add comment")}
-        return {insertId: result.insertId};
+        return {statusCode:200,message:"Comment added successfully",insertId: result.insertId};
     } catch (error) {
-        throw error;
+        throw error
     }
 };
 
@@ -38,7 +38,7 @@ export const fetchCommentsService = async (data) => {
         }
         const result = await getCommentsByTicketId(data.ticketId);
         if(!result){return new ApiError(400,"Failed to fetch comments")}
-        return result;
+        return {statusCode:200,message:"Comments fetched successfully",data:result};
     } catch (error) {
         throw error;
     }
@@ -54,7 +54,7 @@ export const editCommentService = async (data) => {
         }
         const result = await updateComment([data.content, data.id]);
         if(!result){return new ApiError(400,"Failed to update comment")}
-        return {message: 'Comment updated successfully'};
+        return {statusCode:200,message: 'Comment updated successfully'};
     } catch (error) {
         throw error;
     }
@@ -70,7 +70,7 @@ export const removeCommentService = async (data) => {
         }
         const result = await deleteComment(data.id);
         if(!result){return new ApiError(400,"Failed to delete comment")}
-        return {message: 'Comment deleted successfully'};
+        return {statusCode:200,message: 'Comment deleted successfully'};
     } catch (error) {
         throw error;
     }

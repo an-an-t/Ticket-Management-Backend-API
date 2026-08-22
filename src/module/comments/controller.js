@@ -18,7 +18,7 @@ export const addComment = async (req, res) => {
         const result = await addCommentService(data);
         if(result.error){return new ApiError(400,result.error)}
         
-        return success(res, 201, "Comment added successfully");
+        return success(res, result.statusCode, result.message);
     } catch (error) {
         throw new ApiError(500,error.message);
     }
@@ -34,7 +34,7 @@ export const fetchTicketComments = async (req, res) => {
         const result = await fetchCommentsService(data);
         if(result.error){return new ApiError(400,result.error)}
         
-        return success(res, 200, "Comments fetched successfully");
+        return success(res, result.statusCode, result.message, result.data);
     } catch (error) {
         throw new ApiError(500,error.message);
     }
@@ -48,7 +48,7 @@ export const editComment = async (req, res) => {
         const data = { id, userId, content }
         const result = await editCommentService(data);
         if(result.error){return new ApiError(400,result.error)}
-        return success(res, 200, "Comment updated successfully");
+        return success(res, result.statusCode, result.message);
     } catch (error) {
         throw new ApiError(500,error.message);
     }
@@ -62,7 +62,7 @@ export const removeComment = async (req, res) => {
         const data = { id, userId,role}
         const result = await removeCommentService(data);
         if(result.error){return new ApiError(400,result.error)}
-        return success(res, 200, "Comment deleted successfully");
+        return success(res, result.statusCode, result.message);
     } catch (error) {
         throw new ApiError(500,error.message);
     }
